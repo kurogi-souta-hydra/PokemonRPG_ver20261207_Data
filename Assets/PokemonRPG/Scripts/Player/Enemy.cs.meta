@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+guid: 8ef75452b0428a147a9b67e6f0bd0623
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - pokemonBase: {fileID: 11400000, guid: 5baa2e3c1ab4cde4bbbf8761c09ca81e, type: 2}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
