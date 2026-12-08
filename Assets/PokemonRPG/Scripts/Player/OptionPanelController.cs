@@ -40,6 +40,9 @@ namespace PokemonGame
             if (optionPressed)
             {
                 optionPanel.SetActive(!optionPanel.activeSelf);
+                Debug.Log("OptionPanel: " + optionPanel.activeSelf);
+                Debug.Log("TitleText: " +
+                    optionPanel.transform.Find("TitleText").gameObject.activeInHierarchy);
             }
         }
 
