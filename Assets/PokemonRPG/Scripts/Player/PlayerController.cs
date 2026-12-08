@@ -199,34 +199,43 @@ namespace PokemonGame
                 }
             }
 
-
             // ----------------------------------------
             // コントローラー
             // ----------------------------------------
-
             Gamepad gamepad = Gamepad.current;
-
             if (gamepad != null)
             {
+                // 左スティック
                 float stickX = gamepad.leftStick.x.ReadValue();
+
+                // 十字キー
+                float dpadX = gamepad.dpad.x.ReadValue();
+
+                // 入力を統合
+                float controllerX = 0f;
 
                 if (Mathf.Abs(stickX) > stickDeadZone)
                 {
-                    move = stickX;
+                    controllerX = stickX;
+                }
+                else if (Mathf.Abs(dpadX) > 0.1f)
+                {
+                    controllerX = dpadX;
+                }
 
-                    if (stickX < 0)
-                    {
-                        animator.SetFloat("moveX", -1);
-                        animator.SetFloat("moveY", 0);
-                    }
-                    else
-                    {
-                        animator.SetFloat("moveX", 1);
-                        animator.SetFloat("moveY", 0);
-                    }
+                // 移動
+                if (controllerX != 0f)
+                {
+                    move = controllerX;
+
+                    animator.SetFloat(
+                        "moveX",
+                        controllerX < 0 ? -1 : 1
+                    );
+
+                    animator.SetFloat("moveY", 0);
                 }
             }
-
 
             // ========================================
             // 歩きアニメーション
@@ -340,11 +349,18 @@ namespace PokemonGame
 
             if (padForDown != null)
             {
+                // 左スティック
                 Vector2 leftStick =
-                padForDown.leftStick.ReadValue();
+                    padForDown.leftStick.ReadValue();
 
+                // 十字キー
+                Vector2 dpad =
+                    padForDown.dpad.ReadValue();
+
+                // 下方向
                 bool stickDown =
-                leftStick.y < -stickDeadZone;
+                    leftStick.y < -stickDeadZone ||
+                    dpad.y < -0.1f;
 
                 bool downButton =
                 padForDown.buttonSouth.wasPressedThisFrame || 

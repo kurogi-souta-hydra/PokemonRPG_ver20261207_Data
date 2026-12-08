@@ -6,15 +6,50 @@ namespace PokemonGame
     public class OptionPanelController : MonoBehaviour
     {
         [SerializeField] private GameObject optionPanel;
-        
+
         private void Update()
         {
+            bool optionPressed = false;
+
+            // ----------------------------------------
+            // PC：Escキー
+            // ----------------------------------------
+
             if (Keyboard.current != null &&
                 Keyboard.current.escapeKey.wasPressedThisFrame)
             {
-                // 表示・非表示を切り替える
+                optionPressed = true;
+            }
+
+            // ----------------------------------------
+            // コントローラー：Selectボタン
+            // ----------------------------------------
+
+            Gamepad pad = Gamepad.current;
+
+            if (pad != null &&
+                pad.selectButton.wasPressedThisFrame)
+            {
+                optionPressed = true;
+            }
+
+            // ----------------------------------------
+            // オプションを開閉
+            // ----------------------------------------
+
+            if (optionPressed)
+            {
                 optionPanel.SetActive(!optionPanel.activeSelf);
             }
+        }
+
+        // ----------------------------------------
+        // スマートフォン：オプションボタン
+        // ----------------------------------------
+
+        public void ToggleOptionPanel()
+        {
+            optionPanel.SetActive(!optionPanel.activeSelf);
         }
     }
 }
