@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9341a4c23f471d40bba0aedd9c0e37f, type: 3}
   m_Name: Ghost
   m_EditorClassIdentifier: 
-  name: "\u30B4\u30FC\u30B9\u30C8"
+  name: "\u51A5\u6483"
   description: "\u5F37\u3044\u305E\uFF01\uFF01"
   type: 14
   power: 100

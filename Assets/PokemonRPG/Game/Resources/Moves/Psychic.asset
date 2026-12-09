@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9341a4c23f471d40bba0aedd9c0e37f, type: 3}
   m_Name: Psychic
   m_EditorClassIdentifier: 
-  name: "\u30A8\u30B9\u30D1\u30FC"
+  name: "\u5FF5\u52D5"
   description: "\u5F37\u3044\u305E\uFF01\uFF01"
   type: 11
   power: 100

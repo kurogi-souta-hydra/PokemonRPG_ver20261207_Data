@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9341a4c23f471d40bba0aedd9c0e37f, type: 3}
   m_Name: Rock
   m_EditorClassIdentifier: 
-  name: "\u5CA9"
+  name: "\u5CA9\u7815"
   description: "\u5F37\u3044\u305E\uFF01\uFF01"
   type: 13
   power: 100
